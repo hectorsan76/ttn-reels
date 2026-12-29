@@ -1,0 +1,12 @@
+from data import V; import html,os
+e=html.escape
+sec=''.join(f'''<section id="{i}"><video controls playsinline preload="metadata" poster="{f}.jpg" src="{f}.mp4"></video><div><p class="d">{d}</p><h2>{e(h)}</h2><h3>Caption</h3><p>{e(h)}</p>{"".join(f"<p>{e(x)}</p>" for x in b)}<p>Try it free for 7 days. Link in bio.</p></div></section>''' for i,f,d,h,b in V)
+nav=''.join(f'<a href="#{i}">{d[:3]} {d.split()[1]}</a>' for i,f,d,h,b in V)
+open('index.html','w').write(f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Batch 2 videos</title>
+<meta name="claude:search" content="Review page for nine short vertical videos for personal trainers. Each one plays on the page beside its day and its caption.">
+<style>:root{{color-scheme:light dark;--bg:light-dark(#fff,#0b0f19);--ink:light-dark(#111,#f4f1ea);--soft:light-dark(#eef4f3,#151d2b)}}:root[data-theme=light]{{color-scheme:light}}:root[data-theme=dark]{{color-scheme:dark}}
+*{{box-sizing:border-box;min-width:0}}html{{scroll-behavior:smooth}}body{{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif}}
+header{{background:#0E7A6F;color:#fff;padding:36px max(16px,calc(50% - 560px))}}h1{{font-size:40px;line-height:1.05;margin:0 0 12px}}header p{{margin:0;max-width:62ch}}nav{{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}}nav a{{color:#111;background:#F5C84C;padding:10px 16px;font-weight:700;text-decoration:none}}
+section{{padding:36px max(16px,calc(50% - 560px));display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:36px;align-items:center}}section:nth-of-type(even){{background:var(--soft)}}video{{width:100%;aspect-ratio:9/16;background:#000;border-radius:14px}}h2{{font-size:28px;line-height:1.15;margin:0 0 10px}}h3{{font-size:16px;margin:18px 0 4px}}p{{margin:0 0 10px;max-width:62ch}}.d{{font-weight:700}}
+@media(max-width:700px){{section{{grid-template-columns:minmax(0,1fr);gap:18px}}video{{max-width:320px;margin:auto;display:block}}h1{{font-size:32px}}}}@media(prefers-reduced-motion:reduce){{html{{scroll-behavior:auto}}}}</style></head><body>
+<header><h1>Nine videos to approve</h1><p>For 9 AM, Sunday 10 to Tuesday 19 January, on Instagram, Facebook, TikTok and YouTube. Play each one with the sound on. Your yes covers the picture, the voice and the caption. Nothing is booked. Monday 11 is missing: it needs a new recording of the app.</p><nav>{nav}</nav></header>{sec}</body></html>''')
